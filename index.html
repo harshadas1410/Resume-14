@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harsha B — Portfolio</title>
+
+    <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #0b0f13;
+        --bg-end: #051018;
+        --card: #0f1720;
+        --glass: rgba(255, 255, 255, 0.06);
+        --text: #d7e6ee;
+        --muted: #9aa3af;
+        --accent: mediumpurple; /* Lilac Blue / Pastel Lavender for Dark Theme */
+        --success: #2ecc71;
+        --danger: #f5b7b1;
+      }
+
+      [data-theme="light"] {
+        --bg: #fbfbfb;
+        --bg-end: #f0f0f0;
+        --card: #ffffff;
+        --glass: rgba(0, 0, 0, 0.03);
+        --text: #1f2937;
+        --muted: #586066;
+        --accent: lavender; /* Pastel Lavender for Light Theme */
+        --success: #1f9e57;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial,
+          sans-serif;
+        background: linear-gradient(180deg, var(--bg), var(--bg-end));
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      /* Header */
+      .site-header {
+        background: transparent;
+        padding: 14px 0;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .brand span {
+        opacity: 0.9;
+      }
+
+      .main-nav a {
+        margin: 0 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      #mobile-menu-btn {
+        display: none;
+        font-size: 20px;
+        background: none;
+        border: none;
+        color: inherit;
+      }
+
+      @media (max-width: 800px) {
+        .main-nav {
+          display: none;
+        }
+        #mobile-menu-btn {
+          display: inline-block;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Mobile nav */
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 12px;
+        background: var(--card);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      }
+
+      .mobile-nav a {
+        padding: 8px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 60px 0;
+        text-align: left;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        color: var(--bg);
+        background: var(--accent);
+        text-decoration: none;
+      }
+
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+      }
+
+      .btn[disabled] {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* Sections */
+      .section {
+        padding: 48px 0;
+      }
+
+      /* Skills grid */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .skill-card {
+        background: var(--glass);
+        padding: 12px;
+        border-radius: 10px;
+        color: var(--muted);
+      }
+
+      /* Projects grid */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .project {
+        background: var(--card);
+        padding: 12px;
+        border-radius: 12px;
+        color: var(--text);
+      }
+
+      /* Contact form */
+      .contact form {
+        max-width: 700px;
+        padding: 18px;
+        border-radius: 12px;
+        background: var(--card);
+        box-shadow: 0 8px 30px rgba(2, 8, 23, 0.6);
+      }
+
+      .contact input,
+      .contact textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        border: 1px solid var(--muted);
+        background: transparent;
+        color: var(--text);
+        resize: vertical;
+      }
+
+      .contact input::placeholder,
+      .contact textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.8;
+      }
+
+      [data-theme="light"] .contact input::placeholder,
+      [data-theme="light"] .contact textarea::placeholder {
+        opacity: 0.6;
+      }
+
+      .contact .row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .contact .row input {
+        flex: 1;
+      }
+
+      /* Status messages */
+      .status {
+        margin-top: 8px;
+        padding: 10px;
+        border-radius: 8px;
+        display: none;
+      }
+
+      .status.success {
+        display: block;
+        background: linear-gradient(
+          90deg,
+          rgba(46, 204, 113, 0.12),
+          rgba(46, 204, 113, 0.06)
+        );
+        border: 1px solid rgba(46, 204, 113, 0.15);
+        color: var(--success);
+      }
+
+      .status.error {
+        display: block;
+        background: linear-gradient(
+          90deg,
+          rgba(231, 76, 60, 0.08),
+          rgba(231, 76, 60, 0.02)
+        );
+        border: 1px solid rgba(231, 76, 60, 0.12);
+        color: var(--danger);
+      }
+
+      .send-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Theme toggle */
+      .theme-toggle {
+        padding: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        background: var(--card);
+        cursor: pointer;
+      }
+
+      /* Host note */
+      #host-note {
+        display: none;
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        background: var(--glass);
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      emailjs.init("J0ifAXVezj-pd36CV"); // EmailJS public key (Keeping original)
+    </script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home">Harsha<span> B</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button id="theme-btn" class="theme-toggle" aria-label="Toggle theme">
+            🌙
+          </button>
+          <button id="mobile-menu-btn" aria-label="Toggle menu">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <main>
+      <section id="home" class="hero container" data-aos="fade-up">
+        <h1>Hi, I'm <span style="color: var(--accent)">Harsha B</span></h1>
+        <p>
+          I'm a 3rd year BE computer science student passionate about Web
+          Development and Entreprenurship.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn" href="resume.html">Resume</a>
+          <a class="btn" href="biodata.html">Bio Data</a>
+          <a class="btn" href="contact.html">Contact</a>
+        </div>
+      </section>
+
+      <section id="about" class="section container" data-aos="fade-up">
+        <h2>About Me</h2>
+        <p>
+          I'm a 3rd year B.E. Computer Science student passionate about
+          Web Development and Entreprenurship. I am currently serving as the 
+          IEEE Chair Person in the Computer Science Society Student Branch
+          Chapter.
+        </p>
+      </section>
+
+      <section id="skills" class="section container" data-aos="fade-up">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">HTML / CSS / JAVASCRIPT / React</div>
+          <div class="skill-card">Python</div>
+          <div class="skill-card">C / Java</div>
+          <div class="skill-card">AI</div>
+        </div>
+      </section>
+
+      <section id="experience" class="section container" data-aos="fade-up">
+        <h2>Experience & Education</h2>
+
+        <h3 style="margin-top: 24px; color: var(--accent)">Experience</h3>
+        <ul style="list-style-type: none; padding: 0">
+          <li style="margin-bottom: 8px">
+            Chair Person, IEEE Computer Society Student Branch Chapter
+          </li>
+          <li style="margin-bottom: 8px">
+            Served as Office Bearer in Enigma
+          </li>
+          <li style="margin-bottom: 8px">
+            Built small and business websites
+          </li>
+        </ul>
+
+        <h3 style="margin-top: 24px; color: var(--accent)">Education</h3>
+        <ul style="list-style-type: none; padding: 0">
+          <li style="margin-bottom: 8px">
+            B.E. Computer Science & Engineering (3rd Year), Mangaluru
+          </li>
+          <li style="margin-bottom: 8px">
+            PU College: DVS Independent PU College, Shivamogga
+          </li>
+          <li style="margin-bottom: 8px">
+            High School: Loyola English High School, Shivamogga
+          </li>
+        </ul>
+
+        <h3 style="margin-top: 24px; color: var(--accent)">Personal Info</h3>
+        <p style="color: var(--muted); margin: 4px 0">
+          DOB: 14/05/2005 | Location: Mangaluru, India
+        </p>
+        <p style="color: var(--muted); margin: 4px 0">
+          Email: harshadas1410@gmail.com
+        </p>
+        <p style="color: var(--muted); margin: 4px 0">
+          Phone: 9019395980
+        </p>
+      </section>
+
+      <section id="projects" class="section container" data-aos="fade-up">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article class="project">
+            <h4>IoT Based Weather Station</h4>
+            <p>
+              A project leveraging IoT principles for real-time weather data
+              monitoring.
+            </p>
+          </article>
+          <article class="project">
+            <h4>Women Safety Management System</h4>
+            <p>
+              A system designed to enhance safety and provide emergency support.
+            </p>
+          </article>
+          <article class="project">
+            <h4>Hands on Robotics</h4>
+            <p>Practical experience building and programming robotic systems.</p>
+          </article>
+          <article class="project">
+            <h4>CEDA Ideathon</h4>
+            <p>Participation in a competitive event focused on creative idea generation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section container" data-aos="fade-up">
+        <h2>Contact Me</h2>
+        <div id="host-note">
+          For local testing, use <code>http://localhost:5500</code> instead of
+          <code>127.0.0.1</code> or deploy the site.
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="row">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+          </div>
+          <textarea
+            id="message"
+            rows="6"
+            placeholder="Your Message"
+            required
+          ></textarea>
+          <div class="send-wrap">
+            <button id="send-btn" class="btn" type="submit">
+              Send Message
+            </button>
+            <div id="sending-spinner"><span class="spinner"></span></div>
+          </div>
+          <div
+            id="form-status"
+            class="status"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© <span id="year"></span> Harsha B</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      AOS.init({ duration: 700, once: true });
+
+      // Mobile nav
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileNav = document.getElementById("mobile-nav");
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileNav.style.display === "flex";
+        mobileNav.style.display = open ? "none" : "flex";
+        mobileNav.setAttribute("aria-hidden", open ? "true" : "false");
+      });
+
+      mobileNav.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          mobileNav.style.display = "none";
+          mobileNav.setAttribute("aria-hidden", "true");
+        })
+      );
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById("theme-btn");
+      const currentTheme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      themeBtn.textContent = currentTheme === "light" ? "🌞" : "🌙";
+      themeBtn.addEventListener("click", () => {
+        const now =
+          document.documentElement.getAttribute("data-theme") === "light"
+            ? "dark"
+            : "light";
+        document.documentElement.setAttribute("data-theme", now);
+        themeBtn.textContent = now === "light" ? "🌞" : "🌙";
+        localStorage.setItem("theme", now);
+      });
+
+      // Contact form
+      const form = document.getElementById("contact-form");
+      const sendBtn = document.getElementById("send-btn");
+      const spinner = document.getElementById("sending-spinner");
+      const statusBox = document.getElementById("form-status");
+      const hostNote = document.getElementById("host-note");
+      if (location.hostname === "127.0.0.1") hostNote.style.display = "block";
+
+      function showStatus(type, text) {
+        statusBox.className =
+          "status " + (type === "success" ? "success" : "error");
+        statusBox.textContent = text;
+        statusBox.style.display = "block";
+      }
+      
+      // Update the EmailJS Public Key
+      emailjs.init("9snf-jVYPsc5rbHuf");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        statusBox.style.display = "none";
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        if (!name || !email || !message) {
+          showStatus("error", "Please fill in all fields.");
+          return;
+        }
+
+        sendBtn.disabled = true;
+        spinner.style.display = "inline-block";
+
+        // Update the EmailJS Service ID and Template ID
+        const SERVICE_ID = "service_xkw909o";
+        const TEMPLATE_ID = "template_msdgvje";
+        const templateParams = {
+          from_name: name,
+          from_email: email,
+          message: message,
+        };
+
+        emailjs
+          .send(SERVICE_ID, TEMPLATE_ID, templateParams)
+          .then(() => {
+            showStatus(
+              "success",
+              "Message sent successfully — I will reply soon!"
+            );
+            form.reset();
+          })
+          .catch((error) => {
+            let msg = "Failed to send message. Please try again.";
+            if (location.hostname === "127.0.0.1")
+              msg += " (Use localhost:5500 or deploy site.)";
+            else if (error && error.status === 0)
+              msg += " (Network error — check console.)";
+            showStatus("error", msg);
+          })
+          .finally(() => {
+            sendBtn.disabled = false;
+            spinner.style.display = "none";
+          });
+      });
+    </script>
+  </body>
+</html>

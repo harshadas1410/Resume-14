@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bio Data — Harsha B</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Defining custom properties for the new color scheme (Lilac/Lavender) */
+      :root {
+        --bg: #0b0f13;
+        --bg-end: #051018;
+        --card: #0f1720;
+        --text: #d7e6ee;
+        --accent: mediumpurple; /* Lilac Blue / Pastel Lavender for Dark Theme */
+        --muted: #9aa3af;
+      }
+
+      /* Fallback/Override styles for the biodata page */
+      .biodata-page {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 40px 20px;
+        /* Reusing variables from the linked style.css or defined above */
+        background: linear-gradient(180deg, var(--bg), var(--bg-end));
+        color: var(--text);
+      }
+      .biodata-left {
+        flex: 1 1 280px;
+        background: var(--card);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .biodata-left img {
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+      .biodata-left h2 {
+        margin-bottom: 6px;
+      }
+      .biodata-left p {
+        margin: 4px 0;
+      }
+      .biodata-right {
+        flex: 2 1 600px;
+        background: var(--card);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .biodata-section {
+        margin-bottom: 24px;
+      }
+      .biodata-section h3 {
+        margin-bottom: 10px;
+        color: var(--accent); /* Applied the new accent color */
+      }
+      .biodata-section ul {
+        list-style: disc inside;
+        padding-left: 0;
+      }
+      .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      @media (max-width: 900px) {
+        .biodata-page {
+          flex-direction: column;
+        }
+      }
+
+      /* Note: You may need to ensure your external 'style.css' file also uses the Lilac/Lavender colors for the header/footer elements to match. */
+    </style>
+  </head>
+  <body>
+    <header class="site-header small">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Harsha<span>B</span></a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="resume.html">Resume</a>
+          <a href="biodata.html" class="active">Bio Data</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container biodata-page">
+      <aside class="biodata-left">
+        <img
+          src="Me .jpg"
+          alt="Harsha B"
+        />
+        <h2>Harsha B</h2>
+        <p>3rd Year B.E. CSE Student</p>
+        <div class="biodata-section">
+          <h3>Personal Info</h3>
+          <p><strong>DOB:</strong> 14/05/2005</p>
+          <p><strong>Email:</strong> harshadas1410@gmail.com</p>
+          <p><strong>Phone:</strong> +91 9019395980</p>
+          <p><strong>Location:</strong> Mangaluru, India</p>
+        </div>
+        <div class="biodata-section">
+          <h3>Skills</h3>
+          <ul>
+            <li>HTML/CSS/JAVASCRIPT/React</li>
+            <li>Python, C, Java</li>
+            <li>AI</li>
+            <li>Web Development & Entrepreneurship</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="biodata-right">
+        <div class="biodata-section">
+          <h3>Education</h3>
+          <ul>
+            <li>
+              BE: 3rd Year Computer Science & Engineering, Mangaluru
+            </li>
+            <li>PU College: DVS Independent PU College, Shivamogga</li>
+            <li>High School: Loyola English High School, Shivamogga</li>
+          </ul>
+        </div>
+
+        <div class="biodata-section">
+          <h3>Experience</h3>
+          <ul>
+            <li>
+              Chair Person, IEEE Computer Society Student Branch Chapter
+            </li>
+            <li>Served as Office Bearer in Enigma</li>
+            <li>Built small and business websites</li>
+          </ul>
+        </div>
+
+        <div class="biodata-section">
+          <h3>Projects</h3>
+          <ul>
+            <li>IoT based Weather Station</li>
+            <li>Women Safety Management System</li>
+            <li>Hands on Robotics</li>
+            <li>CEDA Ideathon</li>
+          </ul>
+        </div>
+
+        <div class="biodata-section">
+          <h3>Hobbies & Interests</h3>
+          <ul>
+            <li>Web Development</li>
+            <li>Entrepreneurship</li>
+            <li>Technology Leadership</li>
+          </ul>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn primary" href="harsha_resume.pdf" download>Download Bio Data PDF</a>
+          <button class="btn ghost" onclick="window.print()">Print</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer small">
+      <div class="container"><small>© 2025 Harsha B</small></div>
+    </footer>
+  </body>
+</html>

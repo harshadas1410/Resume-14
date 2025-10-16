@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resume — Harsha B</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Temporary CSS to ensure the accent color is visible if style.css isn't loaded */
+      :root {
+        --accent: mediumpurple;
+      }
+      .resume-right h2 {
+        color: var(--accent); /* Applying the accent color to section headers */
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header small">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Harsha<span>B</span></a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="resume.html" class="active">Resume</a>
+          <a href="biodata.html">Bio Data</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="resume-page container" data-aos="fade-up">
+      <aside class="resume-left glass">
+        <img
+          src="cover.png"
+          alt="Harsha B Profile"
+          class="resume-photo"
+        />
+        <h2>Harsha B</h2>
+        <p class="muted">3rd Year B.E. CSE Student</p>
+
+        <h3>Contact</h3>
+        <p>
+          harshadas1410@gmail.com<br />+91 9019395980<br />Mangaluru, India
+        </p>
+
+        <h3>Skills</h3>
+        <ul class="resume-list">
+          <li>HTML / CSS / JAVASCRIPT / React</li>
+          <li>Python / C / Java</li>
+          <li>AI & Machine Learning Basics</li>
+          <li>Web Development & Entrepreneurship</li>
+        </ul>
+      </aside>
+
+      <section class="resume-right">
+        <h2>Education</h2>
+        <div class="resume-section">
+          <h4>B.E. Computer Science & Engineering</h4>
+          <p>3rd Year, Mangaluru</p>
+        </div>
+        <div class="resume-section">
+          <h4>PU College & High School</h4>
+          <p>DVS Independent PU College, Shivamogga & Loyola English High School, Shivamogga</p>
+        </div>
+
+        <h2>Experience & Leadership</h2>
+        <div class="resume-section">
+          <h4>Chair Person — IEEE Computer Society Student Branch Chapter</h4>
+          <p>Lead the student chapter, organizing technical events and workshops.</p>
+        </div>
+        <div class="resume-section">
+          <h4>Office Bearer — Enigma</h4>
+          <p>Served in the tech society, managing and coordinating activities.</p>
+        </div>
+        <div class="resume-section">
+          <h4>Freelance Web Developer</h4>
+          <p>Built small and business websites.</p>
+        </div>
+
+        <h2>Projects</h2>
+        <div class="resume-section">
+          <h4>IoT Based Weather Station</h4>
+          <p>Real-time data monitoring project leveraging IoT principles.</p>
+        </div>
+        <div class="resume-section">
+          <h4>Women Safety Management System</h4>
+          <p>A system designed to enhance safety and provide emergency support.</p>
+        </div>
+        <div class="resume-section">
+          <h4>Hands on Robotics & CEDA Ideathon</h4>
+          <p>Practical experience in robotics and participation in idea generation competitions.</p>
+        </div>
+
+        <div class="download-resume">
+          <a class="btn primary" href="harsha_resume.pdf" download>Download PDF</a>
+          <button class="btn ghost" onclick="window.print()">Print</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer small">
+      <div class="container"><small>© 2025 Harsha B</small></div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
